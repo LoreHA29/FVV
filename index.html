@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>¡Feliz Primer Aniversario!</title>
+    <style>
+        /* --- Configuración del Fondo Animado --- */
+        body {
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background-color: #fce4ec;
+            /* Fondo con movimiento */
+            background-image: 
+                radial-gradient(circle at center, rgba(255, 255, 255, 0.4) 0%, transparent 70%),
+                url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Ctext y='50' font-size='35' opacity='0.3'%3E❤️%3C/text%3E%3C/svg%3E");
+            animation: moveHearts 20s linear infinite;
+        }
+
+        @keyframes moveHearts {
+            from { background-position: 0 0; }
+            to { background-position: 0 1000px; }
+        }
+
+        /* --- Estilo de los Botones de Música --- */
+        .music-controls {
+            position: fixed;
+            top: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 1000;
+            display: flex;
+            gap: 10px;
+            background: rgba(255, 255, 255, 0.8);
+            padding: 10px;
+            border-radius: 30px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .music-btn {
+            background-color: #e91e63;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: transform 0.2s;
+        }
+
+        .music-btn:hover {
+            transform: scale(1.1);
+            background-color: #c2185b;
+        }
+
+        /* --- Tu código original preservado --- */
+        .card-container {
+            width: 90%;
+            max-width: 800px;
+            background-color: #ffffff;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            padding: 30px;
+            box-sizing: border-box;
+            position: relative;
+        }
+
+        .header {
+            text-align: center;
+            color: #e91e63;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #f8bbd0;
+            padding-bottom: 15px;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin: 0;
+            letter-spacing: 2px;
+        }
+
+        .header p {
+            font-style: italic;
+            color: #888;
+        }
+
+        .content-columns {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            padding: 10px 0;
+        }
+
+        .column {
+            flex: 1;
+            min-width: 250px;
+        }
+
+        .column img {
+            display: block;
+            margin: 15px auto;
+            border-radius: 8px;
+        }
+
+        .left-column h2 {
+            color: #e91e63;
+            border-left: 5px solid #e91e63;
+            padding-left: 10px;
+        }
+
+        .signature {
+            margin-top: 30px;
+            padding-top: 15px;
+            border-top: 1px dashed #ccc;
+            text-align: right;
+            font-style: italic;
+        }
+
+        .right-column {
+            background-color: #fffafa;
+            padding: 15px;
+            border-radius: 8px;
+            border: 1px solid #f8bbd0;
+            text-align: center;
+        }
+
+        .right-column h3 {
+            color: #e91e63;
+            margin-top: 0;
+        }
+
+        .right-column ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .right-column ul li {
+            margin-top: 15px;
+            font-weight: bold;
+        }
+
+        .right-column ul li:before {
+            content: "💖 ";
+        }
+
+        .promise-box {
+            background-color: #fff0f5;
+            border-left: 5px solid #f06292;
+            padding: 15px;
+            font-style: italic;
+            margin-top: 20px;
+            color: #555;
+            text-align: justify;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 30px;
+            padding-top: 15px;
+            border-top: 2px solid #f8bbd0;
+            color: #e91e63;
+            font-weight: bold;
+        }
+
+        @media (max-width: 600px) {
+            .content-columns { flex-direction: column; }
+        }
+
+        @keyframes parpadeo {
+            0% { opacity: 1; }
+            50% { opacity: 0.3; }
+            100% { opacity: 1; }
+        }
+
+        .highlight-mint-alert {
+            background-color: #edb2f4;
+            border-radius: 4px;
+            padding: 5px 10px;
+            font-weight: bold;
+            color: #000;
+            display: inline-block; 
+            animation: parpadeo 1.5s infinite ease-in-out;
+        }
+
+        p { text-align: justify; }
+    </style>
+</head>
+<body>
+
+    <div class="music-controls">
+        <button class="music-btn" onclick="document.getElementById('cancion').play()">▶ Reproducir</button>
+        <button class="music-btn" onclick="document.getElementById('cancion').pause()">⏸ Pausar</button>
+    </div>
+
+    <audio id="cancion">
+        <source src="casi__humanos.mp3" type="audio/mpeg">
+    </audio>
+    
+    <div class="card-container">
+        <div class="header">
+            <br>
+            <h1>¡Un Año de Amor!</h1>
+            <p style="text-align: center;">29 de Diciembre de 2025</p>
+        </div>
+
+        <div class="content-columns">
+            <div class="column left-column">
+                <h2>Mi Osito Hermoso 🐻,</h2>
+                <p>Parece que fue ayer cuando empezamos esta hermosa aventura, y vaya que este año ha pasado volando; ha estado lleno de risas, apoyo incondicional y muchísimos momentos que atesoraré para siempre.</p>
+                
+                <p>Jeje, quién diría que el destino y la vida nos tendrían preparada una hermosa sorpresa en el lugar más inesperado y en el momento preciso. Un 25, o más bien iniciando el 26 de octubre en el PRE, se encontraba un chico muy lindo y súper bailarín que, después de unas miradas y unas cuantas palabras que nos llevaron a un beso apasionado, me enamoró.</p>
+                
+                <img src="PRE.jpeg" alt="Donde ocurrió la magia" width="70%">
+                <p style="text-align: center;"><small>Yo sé que no tuvimos oportunidad de capturar nuestro primer encuentro, pero al menos fue nuestra segunda salida al PRE.</small></p>
+                
+                <p>De ahí en adelante, hemos tenido muchas salidas preciosas... Y yo contigo quiero compartir mi vida, que seas tú mi cómplice de aventuras pero sobre todo EL AMOR DE MI VIDA.</p>
+                
+                <div style="text-align: center; margin: 20px 0;">
+                    <div class="highlight-mint-alert">¡Feliz primer aniversario, amor! ❤️</div>
+                </div>
+                
+                <p>Sin duda, este es solo el comienzo de <strong>TODA</strong> nuestra historia.</p>
+                <p>Porque tú eres magia, erer lo mejor que me ha pasado y lo más maravilloso que tengo en mi vida, tú para mi eres todo, eres mi amigo, mi novio, mi compañero de vida, mi confidente, mi consejero, TU ERES TODO... hasta mi más precioso paisaje</p>
+                
+                <img src="paisaje_amor.jpeg" alt="Chignahuapan" width="60%">
+                <br>
+                <p>Ya que sin importar donde nos encontremos, tú siempre serás lo más hermoso que existe, porque yo en ti, ¡veo maravillas!! 🌟</p>
+                <img src="cumple.jpeg" alt="Mi cumple más especial" width="60%">
+                <p>Gracias por volver cada momento tan especial 😍</p>
+                
+               
+                <div class="signature">
+                    <p>Con todo mi amor,</p>
+                    <p>Tu Osita 🐻</p>
+                </div>
+            </div>
+
+            <div class="column right-column">
+                <p>Aquí un poco de todo lo que hemos compartido:</p>
+                <ul>
+                    <li>Nuestra Primera Cita</li>
+                    <img src="primera_cita.jpeg" alt="Primera Cita" style="width: 60%;">
+                    <li>Nuestra sesión de fotos en Paseo</li>
+                    <img src="navidad.jpeg" alt="Navidad" style="width: 60%;">
+                    <li>La primera vez que conocí a tus papis</li>
+                    <img src="suegros.jpeg" alt="Suegros" style="width: 60%;">
+                    <li>Una de las fotos que más amo contigo</li>
+                    <img src="boda.jpeg" alt="Boda" style="width: 60%;">
+                    <li>El día más especial</li>
+                    <img src="novios.jpeg" alt="29/12/24" style="width: 60%;">
+                </ul>
+                
+                <p>Ese día llegué tan feliz a casa, porque fue la pedida más preciosa, me hiciste pasar un día inolvidable y aún tenemos pendiente volver allá, y porqué no, hacer otro picnic y terminnar de decorar nuestros cuadros, ese sería un plan maravilloso.</p>
+                <p>Gracias por pedirme ser tu novia aquel día, no sabes lo feliz y afortunada que me siento por tener al novio más maravilloso ❤️.</p>
+                <br><br>
+
+                <h3>Una Promesa</h3>
+                <blockquote class="promise-box">
+                    "Prometo seguir construyendo un futuro a tu lado, escucharte siempre y celebrar cada pequeño triunfo contigo."
+                </blockquote>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p style="text-align: center;">Te amo hoy y siempre. &hearts;</p>
+        </div>
+    </div>
+
+</body>
+</html>
